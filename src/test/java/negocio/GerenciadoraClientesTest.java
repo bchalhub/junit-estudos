@@ -8,13 +8,35 @@ import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 
+/**
+    * Classe de teste criada para garantir o funcionamento das principais
+    * operações sobre Clientes, realizadas pela classe {@link GerenciadoraClientes}
+    *
+    * @author: Bárbara Chalhub
+    * @Date: 17/07/2026
+    */
+
 public class GerenciadoraClientesTest {
+
+    private GerenciadoraClientes gerClientes;
+
+    /**
+    * Teste básico da pesquisa de um cliente a partir do seu ID.
+    *
+    * @author: Bárbara Chalhub
+    * @Date: 17/07/2026
+    */
 
     @Test
     public void testPesquisaCliente() {
+        
+        // Montagem do Cenário
+        
         //Criando alguns clientes:
-        Cliente cliente01 = new Cliente(1, "Gustavo Farias", 31, "gugafarias@gmail.com", 1, true);
-        Cliente cliente02 = new Cliente(2, "Felipe Augusto", 34, "felipeaugusto@gmail.com", 1, true);
+        int idCLiente01 = 1;
+        int idCLiente02 = 2;
+        Cliente cliente01 = new Cliente(idCLiente01, "Gustavo Farias", 31, "gugafarias@gmail.com", 1, true);
+        Cliente cliente02 = new Cliente(idCLiente02, "Felipe Augusto", 34, "felipeaugusto@gmail.com", 1, true);
 
         //Inserindo os clientes na lista de clientes do banco
         List<Cliente> clientesDoBanco = new ArrayList<>();
@@ -24,17 +46,29 @@ public class GerenciadoraClientesTest {
         //Instanciando a classe para receber os parâmetros da lista de clientes
         GerenciadoraClientes gerClientes = new GerenciadoraClientes(clientesDoBanco);
 
+        // Execução
+
         //Método a ser testado
-        Cliente cliente = gerClientes.pesquisaCliente(1);
+        Cliente cliente = gerClientes.pesquisaCliente(idCLiente01);
 
         //Verificação
-        assertEquals(1, cliente.getId());
+        assertEquals(idCLiente01, cliente.getId());
         assertEquals("gugafarias@gmail.com", cliente.getEmail());
     }
 
+    /**
+    * Teste básico da remoção de um cliente a partir do seu ID.
+    *
+    * @author: Bárbara Chalhub
+    * @Date: 17/07/2026
+    */
+
     @Test 
         public void testRemoveCliente(){
-            //Criando alguns clientes:
+
+        // Montagem do Cenário
+
+        //Criando alguns clientes:
         Cliente cliente01 = new Cliente(1, "Gustavo Farias", 31, "gugafarias@gmail.com", 1, true);
         Cliente cliente02 = new Cliente(2, "Felipe Augusto", 34, "felipeaugusto@gmail.com", 1, true);
         
