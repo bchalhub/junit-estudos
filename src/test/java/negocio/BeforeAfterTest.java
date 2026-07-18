@@ -3,6 +3,7 @@ package negocio;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -77,6 +78,25 @@ public class BeforeAfterTest {
     }
 
     /**
+    * Teste básico da pesquisa de um cliente que não existe.
+    *
+    * @author: Bárbara Chalhub
+    * @Date: 18/07/2026
+    */
+
+    @Test
+    public void testPesquisaClienteInexistente() {
+        
+        // Execução
+
+        //Método a ser testado - pesquisaCliente()
+        Cliente cliente = gerClientes.pesquisaCliente(1001);
+
+        //Verificação
+        assertNull(cliente);
+    }
+    
+    /**
     * Teste básico da remoção de um cliente a partir do seu ID.
     *
     * @author: Bárbara Chalhub
@@ -89,13 +109,37 @@ public class BeforeAfterTest {
         // Execução
 
         //Método a ser testado - removeCliente()
-        boolean clienteRemovido = gerClientes.removeCliente(2);
+        boolean clienteRemovido = gerClientes.removeCliente(idCLiente02);
 
         //Verificação
         assertTrue(clienteRemovido);
         assertEquals(1, gerClientes.getClientesDoBanco().size()); //o método size está perguntando "Quantos elementos existem nessa lista?"
-        assertNull(gerClientes.pesquisaCliente(2));
+        assertNull(gerClientes.pesquisaCliente(idCLiente02));
     
     }
+
+    /**
+    * Teste básico da remoção de um cliente que não existe.
+    *
+    * @author: Bárbara Chalhub
+    * @Date: 18/07/2026
+    */
+
+    @Test 
+        public void testRemoveClienteInexistente(){
+
+        // Execução
+
+        //Método a ser testado - removeCliente()
+        boolean clienteRemovido = gerClientes.removeCliente(1001);
+
+        //Verificação
+        assertFalse(clienteRemovido);
+        assertEquals(2, gerClientes.getClientesDoBanco().size()); //o método size está perguntando "Quantos elementos existem nessa lista?"
+        
     
+    }
+
+    
+
 }
